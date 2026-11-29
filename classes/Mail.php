@@ -7,6 +7,16 @@ require_once __DIR__ . '/../PHPMailer/Exception.php';
 require_once __DIR__ . '/../PHPMailer/PHPMailer.php';
 require_once __DIR__ . '/../PHPMailer/SMTP.php';
 
+// Load environment variables
+$envFile = dirname(__DIR__) . '/.env';
+
+if (file_exists($envFile)) {
+    $env = parse_ini_file($envFile);
+
+    foreach ($env as $key => $value) {
+        $_ENV[$key] = $value;
+    }
+}
 class Mail
 {
     private function createMailer($to, $subject)
@@ -15,13 +25,13 @@ class Mail
 
         $mail->isSMTP();
 
-        // Brevo SMTP Settings
-        $mail->Host       = 'smtp-relay.brevo.com';
-        $mail->SMTPAuth   = true;
-        $mail->Username   = 'c5afa3001@smtp-brevo.com';
-        $mail->Password = 'YOUR_BREVO_SMTP_KEY';
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port       = 587;
+       // Brevo SMTP Settings
+$mail->Host       = $_ENV['BREVO_SMTP_HOST'];
+$mail->SMTPAuth   = true;
+$mail->Username   = $_ENV['BREVO_SMTP_USERNAME'];
+$mail->Password   = $_ENV['BREVO_SMTP_PASSWORD'];
+$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+$mail->Port       = (int) $_ENV['BREVO_SMTP_PORT'];
 
         // Sender
         $mail->setFrom(
@@ -51,10 +61,12 @@ class Mail
 
             return true;
 
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
 
-            return false;
-        }
+    error_log("Mail Error: " . $e->getMessage());
+
+    return false;
+}
     }
 
     // Welcome Email Function
@@ -195,10 +207,12 @@ class Mail
 
             return true;
 
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
 
-            return false;
-        }
+    error_log("Mail Error: " . $e->getMessage());
+
+    return false;
+}
     }
 }
 
