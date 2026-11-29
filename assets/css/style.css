@@ -1,0 +1,705 @@
+/* Basic Setup */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #222;
+    line-height: 1.6;
+}
+
+
+/* Header */
+
+header {
+    background-color: white;
+    padding: 15px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* Logo */
+
+.logo img {
+    width: 500px;
+}
+
+
+/* Navigation */
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e63946;
+}
+
+
+/* HOME HERO SECTION */
+
+.home-hero {
+    min-height: 580px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 20, 38, 0.95),
+            rgba(18, 52, 86, 0.75),
+            rgba(5, 20, 38, 0.35)
+        ),
+        url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1920&q=85');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding: 70px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+    color: #ff5964;
+}
+
+.hero-content h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    max-width: 680px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e2eaf2;
+    margin-bottom: 25px;
+}
+
+.hero-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.hero-services span {
+    background: rgba(255,255,255,0.12);
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #e63946;
+    color: white;
+}
+
+.secondary-btn {
+    border: 2px solid white;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: white;
+    color: #123456;
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: #123456;
+}
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        padding: 55px 6%;
+        min-height: 600px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content h2 {
+        font-size: 19px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-btn {
+        text-align: center;
+    }
+
+}
+
+/* Services */
+
+.services {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.service-container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.service-card {
+    background-color: white;
+    padding: 30px;
+
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+
+    flex: 1;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    color: #123456;
+}
+
+
+/* About Section */
+
+.about {
+    background-color: white;
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.about h2 {
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+}
+
+
+/* Contact Section */
+
+.contact {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.contact h2 {
+    margin-bottom: 20px;
+}
+
+.contact a {
+    display: inline-block;
+    margin-top: 15px;
+
+    background-color: #25D366;
+    color: white;
+
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: #123456;
+    color: white;
+
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .service-container {
+        flex-direction: column;
+    }
+
+}
+
+/* Registration Form */
+
+.register-section {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+
+    background-color: white;
+    border-radius: 10px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.register-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.register-section label {
+    display: block;
+    margin-top: 15px;
+}
+
+.register-section input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.register-section button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+
+    background-color: #123456;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.register-section button:hover {
+    background-color: #e63946;
+}
+
+#message {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* =================================
+   LOGIN & REGISTRATION PAGE DESIGN
+================================= */
+
+.register-section {
+    max-width: 430px;
+    width: 90%;
+    margin: 70px auto;
+    padding: 40px 35px;
+
+    background: #ffffff;
+    border-radius: 15px;
+
+    box-shadow: 0 8px 30px rgba(18, 52, 86, 0.12);
+}
+
+.register-section h2 {
+    color: #123456;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.register-section label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 5px;
+
+    color: #333;
+    font-weight: 600;
+}
+
+.register-section input {
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.register-section input:focus {
+    border-color: #123456;
+    box-shadow: 0 0 0 3px rgba(18, 52, 86, 0.1);
+}
+
+.register-section button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+
+    background: #123456;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-section button:hover {
+    background: #e63946;
+    transform: translateY(-2px);
+}
+
+.register-section p {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.register-section a {
+    color: #123456;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-section a:hover {
+    color: #e63946;
+}
+
+/* Success Message */
+
+.success-message {
+    background: #e8f5e9;
+    color: #218838;
+    padding: 12px;
+    border-radius: 7px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Error Message */
+
+.error-message {
+    background: #ffebee;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 7px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+    .register-section {
+        margin: 35px auto;
+        padding: 30px 22px;
+    }
+
+    .register-section h2 {
+        font-size: 24px;
+    }
+
+}
+/* Logo Only Size Increase */
+
+header .logo img {
+    width: 160px;
+    height: auto;
+    transform: scale(1.5);
+    transform-origin: center;
+}
+
+/* =================================
+   HOME HERO SECTION
+================================= */
+
+.home-hero {
+    min-height: 580px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 20, 38, 0.95),
+            rgba(18, 52, 86, 0.78),
+            rgba(5, 20, 38, 0.35)
+        ),
+        url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1920&q=85');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding: 70px 8%;
+
+    color: white;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-badge {
+    display: inline-block;
+
+    padding: 9px 18px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.1);
+
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+    color: #ff5964;
+}
+
+.hero-content h2 {
+    font-size: 23px;
+    color: #ffffff;
+
+    margin-bottom: 18px;
+}
+
+.hero-content > p {
+    max-width: 680px;
+
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: #e2eaf2;
+
+    margin-bottom: 25px;
+}
+
+/* Service Highlights */
+
+.hero-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 30px;
+}
+
+.hero-services span {
+    background: rgba(255,255,255,0.12);
+
+    padding: 10px 14px;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    display: inline-block;
+
+    padding: 14px 25px;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #e63946;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: white;
+    color: #123456;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 2px solid white;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: #123456;
+}
+
+/* Route */
+
+.hero-route {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero-route span {
+    color: #ff5964;
+    margin: 0 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        min-height: 600px;
+        padding: 55px 6%;
+        background-position: center;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content h2 {
+        font-size: 19px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+    }
+
+    .hero-services span {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-btn {
+        text-align: center;
+    }
+
+}
