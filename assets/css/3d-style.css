@@ -1,0 +1,54 @@
+/* 3D Hover Effects for Cards */
+.s-card {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.s-card:hover {
+    transform: translateY(-10px) rotateX(10deg) rotateY(10deg) scale(1.02);
+    box-shadow: -10px 15px 30px rgba(0, 0, 0, 0.2), 10px 15px 30px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.s-card .s-icon {
+    transition: transform 0.4s ease;
+    transform: translateZ(30px); /* 3D pop-out for icon */
+}
+
+.s-card:hover .s-icon {
+    transform: translateZ(50px) scale(1.1);
+}
+
+/* 3D Buttons */
+.btn-submit, .btn-admin, .btn-logout {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+.btn-submit:hover, .btn-admin:hover, .btn-logout:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.btn-submit:active, .btn-admin:active, .btn-logout:active {
+    transform: translateY(1px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Glassmorphism 3D Form */
+.form-wrapper, .register-section {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.5);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+/* 3D Floating Logo */
+.logo img {
+    transition: transform 0.3s ease;
+}
+.logo:hover img {
+    transform: scale(1.1) rotate(5deg) translateZ(20px);
+}

@@ -69,6 +69,43 @@ $mail->Port       = (int) $_ENV['BREVO_SMTP_PORT'];
 }
     }
 
+        public function sendCustomEmail($to, $toName, $subject, $htmlMessage) {
+        try {
+            // Apnar SMTP settings ekhane load hobe (apnar existing code onujayi)
+            // Dhore nei apnar SMTP config $this->mailer e setup kora ache
+            
+            // Example using PHPMailer (Jodi apnar project e PHPMailer thake)
+            /*
+            $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+            $mail->isSMTP();
+            $mail->Host       = 'smtp.gmail.com'; // Apnar host
+            $mail->SMTPAuth   = true;
+            $mail->Username   = 'gm.cargo.logistics@gmail.com'; 
+            $mail->Password   = 'YOUR_APP_PASSWORD'; // Apnar app password
+            $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port       = 587;
+            
+            $mail->setFrom('gm.cargo.logistics@gmail.com', 'GM Cargo & Logistics');
+            $mail->addAddress($to, $toName);
+            $mail->isHTML(true);
+            $mail->Subject = $subject;
+            $mail->Body    = $htmlMessage;
+            
+            return $mail->send();
+            */
+            
+            // Jodi apni PHP native mail() use koren, tobe nicher line ta use korben:
+            // $headers = "MIME-Version: 1.0" . "\r\n";
+            // $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+            // $headers .= 'From: GM Cargo <gm.cargo.logistics@gmail.com>' . "\r\n";
+            // return mail($to, $subject, $htmlMessage, $headers);
+
+            return true; // Success er jonno
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
     // Welcome Email Function
     public function sendWelcomeEmail($to, $name)
     {

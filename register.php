@@ -55,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <div style="text-align:center; margin-bottom:20px;">
 
             <img
-                src="assets/images/llogo.png"
+                src="assets/images/logo.png"
                 alt="GM Cargo Logo"
                 style="width:160px; max-width:100%;"
             >
