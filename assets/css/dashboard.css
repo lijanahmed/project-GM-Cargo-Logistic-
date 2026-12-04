@@ -284,3 +284,57 @@ tr:hover td {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
 }
+
+/* Main Menu in Header */
+.main-menu {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.main-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: 0.3s;
+}
+.main-menu a:hover {
+    color: #e63946;
+}
+@media (max-width: 992px) {
+    .dash-header { flex-direction: column; gap: 10px; }
+    .main-menu { flex-wrap: wrap; justify-content: center; }
+}
+/* Custom Radio Cards for Logistics */
+.cargo-card {
+    cursor: pointer;
+    position: relative;
+}
+.cargo-card input[type="radio"] {
+    display: none; /* Hide default radio */
+}
+.cargo-card .card-content {
+    background: rgba(0,0,0,0.2);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 20px 10px;
+    text-align: center;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.cargo-card input[type="radio"]:checked + .card-content {
+    border-color: #e63946;
+    background: rgba(230, 57, 70, 0.1);
+    box-shadow: 0 0 15px rgba(230, 57, 70, 0.3);
+}
+.cargo-card:hover .card-content {
+    background: rgba(255,255,255,0.1);
+}
+.cargo-card .card-content strong {
+    color: #fff;
+}
+.cargo-card .card-content p {
+    color: #aaa;
+}

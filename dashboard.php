@@ -37,7 +37,7 @@ while ($row = $result->fetch_assoc()) {
         </a>
     </div>
 
-    <!-- Quick Stats (Using new Glass CSS) -->
+    <!-- Quick Stats -->
     <div class="stats-grid">
         <div class="stat-card">
             <h3><?php echo t('total_requests'); ?></h3>
@@ -59,10 +59,14 @@ while ($row = $result->fetch_assoc()) {
 
     <h2 style="color: #f1c40f; margin-bottom: 20px;"><?php echo t('choose_service'); ?></h2>
 
-    <!-- Service Cards (Using new 3D Glass CSS) -->
+    <!-- Service Cards -->
     <div class="service-grid">
         <?php foreach ($services as $key => $service): ?>
-            <a href="<?php echo $base_url; ?>/submit-request.php?service=<?php echo $key; ?>" class="s-card">
+            <?php 
+                // Logistics er jonno notun page, baki gulo purono page
+                $link = ($key === 'logistics') ? "logistics-booking.php" : "submit-request.php?service=" . $key;
+            ?>
+            <a href="<?php echo $base_url . '/' . $link; ?>" class="s-card">
                 <span class="s-icon"><?php echo $service['icon']; ?></span>
                 <div class="s-title"><?php echo $service['title'][$current_lang]; ?></div>
                 <div class="s-desc"><?php echo $service['desc'][$current_lang]; ?></div>
