@@ -1,137 +1,115 @@
+<?php
+header('Content-Type: application/json; charset=utf-8');
+ini_set('display_errors', 0);
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+$trackingId = trim($_GET['tracking_id'] ?? '');
 
-    <title>Track Your Shipment - GM Cargo</title>
+if ($trackingId === '') {
+    echo json_encode([
+        'success' => false,
+        'message' => 'Please enter a valid Tracking ID.'
+    ]);
+    exit;
+}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
+$host = 'localhost';
+$db_name = 'gm_cargo';
+$username = 'root';
+$password = '';
+
+if (file_exists(__DIR__ . '/../.env')) {
+    $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0 || strpos($line, '=') === false) continue;
+        list($k, $v) = explode('=', $line, 2);
+        $k = trim($k);
+        $v = trim($v, " \t\n\r\0\x0B\"'");
+        if ($k === 'DB_HOST') $host = $v;
+        if ($k === 'DB_NAME') $db_name = $v;
+        if ($k === 'DB_USER') $username = $v;
+        if ($k === 'DB_PASS') $password = $v;
+    }
+}
+
+$conn = new mysqli($host, $username, $password, $db_name);
+
+if ($conn->connect_error) {
+    echo json_encode([
+        'success' => false,
+        'message' => 'Database connection failed: ' . $conn->connect_error
+    ]);
+    exit;
+}
+
+// ১. প্রথমে shipments টেবিলে খুঁজবে
+$stmt = $conn->prepare("SELECT tracking_id, product_name, weight, shipping_method, status, created_at FROM shipments WHERE tracking_id = ? LIMIT 1");
+if ($stmt) {
+    $stmt->bind_param("s", $trackingId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($row = $result->fetch_assoc()) {
+        echo json_encode([
+            'success' => true,
+            'data' => [
+                'tracking_id'     => $row['tracking_id'],
+                'product_name'    => $row['product_name'] ?? 'Cargo Shipment',
+                'weight'          => $row['weight'] ?? '0',
+                'shipping_method' => $row['shipping_method'] ?? 'Standard',
+                'status'          => ucfirst($row['status'] ?? 'In Transit'),
+                'created_at'      => $row['created_at'] ?? ''
+            ]
+        ]);
+        $stmt->close();
+        $conn->close();
+        exit;
+    }
+    $stmt->close();
+}
+
+// ২. shipments টেবিলে না পেলে service_requests টেবিলের reference_no কলামে খুঁজবে
+$stmt2 = $conn->prepare("SELECT reference_no, service_type, form_data, status, created_at FROM service_requests WHERE reference_no = ? LIMIT 1");
+if ($stmt2) {
+    $stmt2->bind_param("s", $trackingId);
+    $stmt2->execute();
+    $result2 = $stmt2->get_result();
+
+    if ($req = $result2->fetch_assoc()) {
+        // form_data JSON থেকে পণ্যের নাম, ওজন ও কার্গো টাইপ বের করা
+        $formData = json_decode($req['form_data'] ?? '{}', true);
+        if (!is_array($formData)) {
+            $formData = [];
         }
 
-        .tracking-box {
-            max-width: 500px;
-            margin: auto;
-            padding: 25px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-        }
+        $productName = $formData['product_name'] 
+            ?? $formData['item_name'] 
+            ?? $formData['description'] 
+            ?? ucwords(str_replace('_', ' ', $req['service_type'] ?? 'Logistics Booking'));
 
-        input {
-            width: 95%;
-            padding: 12px;
-            margin: 10px 0;
-        }
+        $weight = $formData['weight'] ?? $formData['total_weight'] ?? 'Pending';
+        $method = $formData['cargo_type'] ?? $formData['shipping_method'] ?? $req['service_type'] ?? 'Standard';
 
-        button {
-            padding: 12px 20px;
-            cursor: pointer;
-        }
+        echo json_encode([
+            'success' => true,
+            'data' => [
+                'tracking_id'     => $req['reference_no'],
+                'product_name'    => $productName,
+                'weight'          => $weight,
+                'shipping_method' => ucwords(str_replace('_', ' ', $method)),
+                'status'          => ucfirst($req['status'] ?? 'Pending'),
+                'created_at'      => $req['created_at'] ?? ''
+            ]
+        ]);
+        $stmt2->close();
+        $conn->close();
+        exit;
+    }
+    $stmt2->close();
+}
 
-        #result {
-            margin-top: 20px;
-        }
-    </style>
-</head>
+echo json_encode([
+    'success' => false,
+    'message' => 'No shipment or booking found with Tracking ID: ' . $trackingId
+]);
 
-<body>
-
-    <div class="tracking-box">
-
-        <h1>GM Cargo & Logistics</h1>
-
-        <h2>Track Your Shipment</h2>
-
-        <form id="trackingForm">
-
-            <input
-                type="text"
-                id="tracking_id"
-                placeholder="Enter Tracking ID"
-                required
-            >
-
-            <button type="submit">Track Now</button>
-
-        </form>
-
-        <div id="result"></div>
-
-    </div>
-
-    <script>
-
-        const form = document.getElementById("trackingForm");
-
-        form.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const trackingId = document.getElementById("tracking_id").value.trim();
-
-            const result = document.getElementById("result");
-
-            result.innerHTML = "Searching...";
-
-            fetch("api/track-shipment.php?tracking_id=" + encodeURIComponent(trackingId))
-
-                .then(response => response.json())
-
-                .then(data => {
-
-                    if (data.success) {
-
-                        result.innerHTML = `
-                            <h3>Shipment Found!</h3>
-
-                            <p><strong>Tracking ID:</strong> ${escapeHTML(data.data.tracking_id)}</p>
-
-                            <p><strong>Product:</strong> ${escapeHTML(data.data.product_name)}</p>
-
-                            <p><strong>Weight:</strong> ${escapeHTML(data.data.weight)} KG</p>
-
-                            <p><strong>Shipping Method:</strong> ${escapeHTML(data.data.shipping_method)}</p>
-
-                            <p><strong>Status:</strong> ${escapeHTML(data.data.status)}</p>
-
-                            <p><strong>Created At:</strong> ${escapeHTML(data.data.created_at)}</p>
-                        `;
-
-                    } else {
-
-                        result.textContent = data.message;
-
-                    }
-
-                })
-
-                .catch(error => {
-
-                    result.textContent = "Something went wrong! Please try again.";
-
-                    console.error(error);
-
-                });
-
-        });
-
-        function escapeHTML(value) {
-            return String(value).replace(/[&<>"']/g, function(char) {
-                return {
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    '"': '&quot;',
-                    "'": '&#039;'
-                }[char];
-            });
-        }
-
-    </script>
-
-</body>
-</html>
+$conn->close();

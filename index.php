@@ -657,33 +657,8 @@ session_start();
 <body>
 
     <!-- Header Section -->
-    <header>
-        <div class="logo">
-            <img src="assets/images/logo.png" alt="GM Cargo Logo">
-        </div>
-
-        <div class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu">
-            <i class="fas fa-bars"></i>
-        </div>
-
-        <nav id="mainNav">
-            <a href="index.php">Home</a>
-            <a href="about.php">About</a>
-            <a href="services.php">Services</a>
-            <a href="tracking.php">Tracking</a>
-            <a href="contact.php">Contact</a>
-
-            <?php if (isset($_SESSION['user_id'])): ?>
-                <span>Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
-                <a href="dashboard.php" style="color: #e63946; font-weight: bold;">Dashboard</a>
-                <a href="logout.php">Logout</a>
-            <?php else: ?>
-                <a href="login.php">Login</a>
-                <a href="register.php" class="btn-register">Register</a>
-            <?php endif; ?>
-        </nav>
-    </header>
-
+   <?php include 'header.php'; ?>
+   
     <!-- Hero Section with Map -->
     <section class="hero-map-wrapper">
         <!-- Subtle Background Watermark Logo -->

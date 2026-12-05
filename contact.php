@@ -278,28 +278,7 @@ session_start();
 <body>
 
     <!-- Header -->
-    <header>
-        <div class="logo">
-            <img src="assets/images/logo.png" alt="GM Cargo Logo">
-        </div>
-
-        <nav>
-            <a href="index.php">Home</a>
-            <a href="about.php">About</a>
-            <a href="services.php">Services</a>
-            <a href="tracking.php">Tracking</a>
-            <a href="contact.php" style="color: #f1c40f;">Contact</a>
-
-            <?php if (isset($_SESSION['user_id'])): ?>
-                <span>Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
-                <a href="dashboard.php" style="color: #e63946; font-weight: bold;">Dashboard</a>
-                <a href="logout.php">Logout</a>
-            <?php else: ?>
-                <a href="login.php">Login</a>
-                <a href="register.php" style="background: #e63946; padding: 8px 20px; border-radius: 6px;">Register</a>
-            <?php endif; ?>
-        </nav>
-    </header>
+    <?php include 'header.php'; ?>
 
     <!-- Hero Section -->
     <section class="contact-hero">
